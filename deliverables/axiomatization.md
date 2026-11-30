@@ -86,7 +86,7 @@ Logs exactly one validation error threshold flag. Reasoning: Tracks the specific
 ## Axioms Outside the Scope
 
 ### Axioms
-* `:FlaggedPatch EquivalentTo :Patch and (inverse (:hasFeatureOfInterest) some :Anomaly)` <br />
+* `FlaggedPatch EquivalentTo Patch and (inverse (hasFeatureOfInterest) some Anomaly)` <br />
 A patch is dynamically inferred as flagged if an anomaly targets it. Reasoning: Automatically flags intersecting map tiles without relying on manual database scripts.
-* `:UnassessedFlaggedPatch EquivalentTo :FlaggedPatch and not (inverse (:hasAssessedFeature) some :AnomalyAssessment)` <br />
+* `UnassessedFlaggedPatch EquivalentTo FlaggedPatch and not (inverse (hasAssessedFeature) some AnomalyAssessment)` <br />
 An unassessed patch collects anomalies that do not link back to any completed evaluation sessions. Reasoning: Creates a dynamic, reasoner-driven task queue for analysts by hiding previously verified records.
