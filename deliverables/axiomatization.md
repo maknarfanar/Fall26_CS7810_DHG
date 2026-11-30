@@ -18,7 +18,7 @@ Each site points to exactly one representative latitude coordinate value. Reason
 Each site points to exactly one representative longitude coordinate value. Reasoning: Bounds the location to a fixed physical reference point on a coordinate map projection.
 
 ## Module 2: LiDAR Parts
-![schema-diagram](../schema-diagrams/lidar_parts/lider_parts.png)
+![schema-diagram](../schema-diagrams/lidar_parts/lidar_parts.png)
 
 ### Axioms
 * `Tile SubClassOf SpatialObject` <br />
