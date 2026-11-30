@@ -1,0 +1,5 @@
+site_id,site_name,lat,long,serialization,within_patch_id
+S01,Mock Site A,39.365,-83.015,POINT(-83.01500 39.36500),P02
+S02,Mock Site B,39.375,-83.005,POINT(-83.00500 39.37500),P06
+S03,Mock Site C,39.365,-82.995,POINT(-82.99500 39.36500),P07
+S04,Mock Site D,39.375,-82.985,POINT(-82.98500 39.37500),P11

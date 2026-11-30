@@ -1,0 +1,8 @@
+assessment_id,patch_id,result_id,determination,feature_types
+A01,P02,R01,Confirmed,Mound
+A02,P03,R02,Rejected,NaturalFeature
+A03,P04,R03,Rejected,NaturalFeature
+A04,P06,R04,Confirmed,Enclosure
+A05,P07,R05,Confirmed,Earthwork
+A06,P11,R06,Confirmed,Mound
+A07,P12,R07,Rejected,NaturalFeature

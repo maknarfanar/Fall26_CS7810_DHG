@@ -1,0 +1,5 @@
+tile_serial,county,resolution_ft,crs
+T01,Ross,1.25,EPSG:6551
+T02,Ross,2.5,EPSG:6549
+T03,Licking,1.25,EPSG:6551
+T04,Pickaway,2.5,EPSG:6549
