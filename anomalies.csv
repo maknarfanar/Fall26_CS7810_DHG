@@ -1,0 +1,15 @@
+anomaly_id,run_id,patch_id,parent_tile_serial,reconstruction_error
+anom_run_1_P02,run_1,P02,T01,0.13
+anom_run_1_P03,run_1,P03,T01,0.07
+anom_run_1_P09,run_1,P09,T03,0.15
+anom_run_1_P10,run_1,P10,T03,0.09
+anom_run_1_P11,run_1,P11,T03,0.11
+anom_run_2_P06,run_2,P06,T02,0.14
+anom_run_2_P07,run_2,P07,T02,0.12
+anom_run_2_P09,run_2,P09,T03,0.16
+anom_run_2_P10,run_2,P10,T03,0.1
+anom_run_2_P11,run_2,P11,T03,0.12
+anom_run_2_P12,run_2,P12,T03,0.09
+anom_run_3_P06,run_3,P06,T02,0.13
+anom_run_3_P07,run_3,P07,T02,0.11
+anom_run_3_P09,run_3,P09,T03,0.17
