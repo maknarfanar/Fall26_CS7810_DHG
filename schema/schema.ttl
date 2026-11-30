@@ -1,0 +1,364 @@
+@prefix : <http://www.semanticweb.org/denny/ontologies/2026/10/untitled-ontology-3/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix xml: <http://www.w3.org/XML/1998/namespace> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@base <http://www.semanticweb.org/denny/ontologies/2026/10/untitled-ontology-3/> .
+
+<https://github.com/maknarfanar/Fall26_CS7810_DHG/schema#> rdf:type owl:Ontology .
+
+#################################################################
+#    Object Properties
+#################################################################
+
+###  http://www.semanticweb.org/denny/ontologies/2026/10/untitled-ontology-3/generatedBy
+:generatedBy rdf:type owl:ObjectProperty ,
+                      owl:FunctionalProperty ;
+             rdfs:domain :Anomaly ;
+             rdfs:range :ModelRun .
+
+
+###  http://www.semanticweb.org/denny/ontologies/2026/10/untitled-ontology-3/hasAssessedFeature
+:hasAssessedFeature rdf:type owl:ObjectProperty .
+
+
+###  http://www.semanticweb.org/denny/ontologies/2026/10/untitled-ontology-3/hasDetermination
+:hasDetermination rdf:type owl:ObjectProperty .
+
+
+###  http://www.semanticweb.org/denny/ontologies/2026/10/untitled-ontology-3/hasFeatureOfInterest
+:hasFeatureOfInterest rdf:type owl:ObjectProperty ,
+                               owl:FunctionalProperty ;
+                      rdfs:domain :Anomaly ;
+                      rdfs:range :Patch .
+
+
+###  http://www.semanticweb.org/denny/ontologies/2026/10/untitled-ontology-3/hasFeatureType
+:hasFeatureType rdf:type owl:ObjectProperty .
+
+
+###  http://www.semanticweb.org/denny/ontologies/2026/10/untitled-ontology-3/hasPatch
+:hasPatch rdf:type owl:ObjectProperty ;
+          owl:inverseOf :partOf ;
+          rdfs:domain :Tile ;
+          rdfs:range :Patch .
+
+
+###  http://www.semanticweb.org/denny/ontologies/2026/10/untitled-ontology-3/hasResult
+:hasResult rdf:type owl:ObjectProperty .
+
+
+###  http://www.semanticweb.org/denny/ontologies/2026/10/untitled-ontology-3/partOf
+:partOf rdf:type owl:ObjectProperty ,
+                 owl:FunctionalProperty ;
+        rdfs:domain :Patch ;
+        rdfs:range :Tile .
+
+
+###  http://www.semanticweb.org/denny/ontologies/2026/10/untitled-ontology-3/processed
+:processed rdf:type owl:ObjectProperty .
+
+
+###  http://www.semanticweb.org/denny/ontologies/2026/10/untitled-ontology-3/spatialRelation
+:spatialRelation rdf:type owl:ObjectProperty ;
+                 rdfs:domain :SpatialObject ;
+                 rdfs:range :SpatialObject .
+
+
+###  http://www.semanticweb.org/denny/ontologies/2026/10/untitled-ontology-3/trainedOn
+:trainedOn rdf:type owl:ObjectProperty ;
+           rdfs:domain :ModelRun ;
+           rdfs:range :Tile .
+
+
+#################################################################
+#    Data properties
+#################################################################
+
+###  http://www.semanticweb.org/denny/ontologies/2026/10/untitled-ontology-3/hasCRS
+:hasCRS rdf:type owl:DatatypeProperty .
+
+
+###  http://www.semanticweb.org/denny/ontologies/2026/10/untitled-ontology-3/hasColumn
+:hasColumn rdf:type owl:DatatypeProperty .
+
+
+###  http://www.semanticweb.org/denny/ontologies/2026/10/untitled-ontology-3/hasCounty
+:hasCounty rdf:type owl:DatatypeProperty .
+
+
+###  http://www.semanticweb.org/denny/ontologies/2026/10/untitled-ontology-3/hasLat
+:hasLat rdf:type owl:DatatypeProperty .
+
+
+###  http://www.semanticweb.org/denny/ontologies/2026/10/untitled-ontology-3/hasLong
+:hasLong rdf:type owl:DatatypeProperty .
+
+
+###  http://www.semanticweb.org/denny/ontologies/2026/10/untitled-ontology-3/hasReconError
+:hasReconError rdf:type owl:DatatypeProperty ,
+                        owl:FunctionalProperty ;
+               rdfs:domain :Anomaly ;
+               rdfs:range xsd:double .
+
+
+###  http://www.semanticweb.org/denny/ontologies/2026/10/untitled-ontology-3/hasResolutionInFeet
+:hasResolutionInFeet rdf:type owl:DatatypeProperty .
+
+
+###  http://www.semanticweb.org/denny/ontologies/2026/10/untitled-ontology-3/hasRow
+:hasRow rdf:type owl:DatatypeProperty .
+
+
+###  http://www.semanticweb.org/denny/ontologies/2026/10/untitled-ontology-3/hasSeed
+:hasSeed rdf:type owl:DatatypeProperty .
+
+
+###  http://www.semanticweb.org/denny/ontologies/2026/10/untitled-ontology-3/hasSerialization
+:hasSerialization rdf:type owl:DatatypeProperty .
+
+
+###  http://www.semanticweb.org/denny/ontologies/2026/10/untitled-ontology-3/hasSiteName
+:hasSiteName rdf:type owl:DatatypeProperty .
+
+
+###  http://www.semanticweb.org/denny/ontologies/2026/10/untitled-ontology-3/hasThreshold
+:hasThreshold rdf:type owl:DatatypeProperty ;
+              rdfs:domain :SpatialObject .
+
+
+#################################################################
+#    Classes
+#################################################################
+
+###  http://www.semanticweb.org/denny/ontologies/2026/10/untitled-ontology-3/Anomaly
+:Anomaly rdf:type owl:Class ;
+         rdfs:subClassOf [ rdf:type owl:Restriction ;
+                           owl:onProperty :generatedBy ;
+                           owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+                           owl:onClass :ModelRun
+                         ] ,
+                         [ rdf:type owl:Restriction ;
+                           owl:onProperty :hasFeatureOfInterest ;
+                           owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+                           owl:onClass :Patch
+                         ] ,
+                         [ rdf:type owl:Restriction ;
+                           owl:onProperty :hasReconError ;
+                           owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+                           owl:onDataRange xsd:double
+                         ] .
+
+
+###  http://www.semanticweb.org/denny/ontologies/2026/10/untitled-ontology-3/AnomalyAssessment
+:AnomalyAssessment rdf:type owl:Class ;
+                   rdfs:subClassOf [ rdf:type owl:Restriction ;
+                                     owl:onProperty :hasAssessedFeature ;
+                                     owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+                                     owl:onClass :Patch
+                                   ] ,
+                                   [ rdf:type owl:Restriction ;
+                                     owl:onProperty :hasResult ;
+                                     owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+                                     owl:onClass :Result
+                                   ] .
+
+
+###  http://www.semanticweb.org/denny/ontologies/2026/10/untitled-ontology-3/Determination
+:Determination rdf:type owl:Class .
+
+
+###  http://www.semanticweb.org/denny/ontologies/2026/10/untitled-ontology-3/EarthworkDetermination
+:EarthworkDetermination rdf:type owl:Class ;
+                        rdfs:subClassOf :Determination .
+
+
+###  http://www.semanticweb.org/denny/ontologies/2026/10/untitled-ontology-3/FeatureType
+:FeatureType rdf:type owl:Class .
+
+
+###  http://www.semanticweb.org/denny/ontologies/2026/10/untitled-ontology-3/FlaggedPatch
+:FlaggedPatch rdf:type owl:Class ;
+              owl:equivalentClass [ owl:intersectionOf ( :Patch
+                                                         [ rdf:type owl:Restriction ;
+                                                           owl:onProperty [ owl:inverseOf :hasFeatureOfInterest
+                                                                          ] ;
+                                                           owl:someValuesFrom :Anomaly
+                                                         ]
+                                                       ) ;
+                                    rdf:type owl:Class
+                                  ] .
+
+
+###  http://www.semanticweb.org/denny/ontologies/2026/10/untitled-ontology-3/ModelRun
+:ModelRun rdf:type owl:Class ;
+          rdfs:subClassOf [ rdf:type owl:Restriction ;
+                            owl:onProperty :processed ;
+                            owl:minQualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+                            owl:onClass :Tile
+                          ] ,
+                          [ rdf:type owl:Restriction ;
+                            owl:onProperty :trainedOn ;
+                            owl:minQualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+                            owl:onClass :Tile
+                          ] ,
+                          [ rdf:type owl:Restriction ;
+                            owl:onProperty :hasSeed ;
+                            owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+                            owl:onDataRange xsd:integer
+                          ] ,
+                          [ rdf:type owl:Restriction ;
+                            owl:onProperty :hasThreshold ;
+                            owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+                            owl:onDataRange xsd:double
+                          ] .
+
+
+###  http://www.semanticweb.org/denny/ontologies/2026/10/untitled-ontology-3/NonEarthworkFeatureType
+:NonEarthworkFeatureType rdf:type owl:Class ;
+                         rdfs:subClassOf :FeatureType .
+
+
+###  http://www.semanticweb.org/denny/ontologies/2026/10/untitled-ontology-3/Patch
+:Patch rdf:type owl:Class ;
+       rdfs:subClassOf :SpatialObject ,
+                       [ rdf:type owl:Restriction ;
+                         owl:onProperty :partOf ;
+                         owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+                         owl:onClass :Tile
+                       ] ,
+                       [ rdf:type owl:Restriction ;
+                         owl:onProperty [ owl:inverseOf :hasAssessedFeature
+                                        ] ;
+                         owl:maxQualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+                         owl:onClass :AnomalyAssessment
+                       ] ,
+                       [ rdf:type owl:Restriction ;
+                         owl:onProperty :hasColumn ;
+                         owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+                         owl:onDataRange xsd:integer
+                       ] ,
+                       [ rdf:type owl:Restriction ;
+                         owl:onProperty :hasRow ;
+                         owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+                         owl:onDataRange xsd:integer
+                       ] .
+
+
+###  http://www.semanticweb.org/denny/ontologies/2026/10/untitled-ontology-3/Result
+:Result rdf:type owl:Class ;
+        rdfs:subClassOf [ rdf:type owl:Class ;
+                          owl:unionOf ( [ owl:intersectionOf ( [ rdf:type owl:Restriction ;
+                                                                 owl:onProperty :hasDetermination ;
+                                                                 owl:someValuesFrom :EarthworkDetermination
+                                                               ]
+                                                               [ rdf:type owl:Restriction ;
+                                                                 owl:onProperty :hasFeatureType ;
+                                                                 owl:allValuesFrom :NonEarthworkFeatureType
+                                                               ]
+                                                             ) ;
+                                          rdf:type owl:Class
+                                        ]
+                                        [ rdf:type owl:Class ;
+                                          owl:complementOf [ rdf:type owl:Restriction ;
+                                                             owl:onProperty :hasDetermination ;
+                                                             owl:someValuesFrom :EarthworkDetermination
+                                                           ]
+                                        ]
+                                      )
+                        ] ,
+                        [ rdf:type owl:Restriction ;
+                          owl:onProperty :hasFeatureType ;
+                          owl:minQualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+                          owl:onClass :FeatureType
+                        ] ,
+                        [ rdf:type owl:Restriction ;
+                          owl:onProperty :hasDetermination ;
+                          owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+                          owl:onClass :Determination
+                        ] .
+
+
+###  http://www.semanticweb.org/denny/ontologies/2026/10/untitled-ontology-3/SpatialObject
+:SpatialObject rdf:type owl:Class ;
+               rdfs:subClassOf [ rdf:type owl:Restriction ;
+                                 owl:onProperty :hasSerialization ;
+                                 owl:cardinality "1"^^xsd:nonNegativeInteger
+                               ] .
+
+
+###  http://www.semanticweb.org/denny/ontologies/2026/10/untitled-ontology-3/Tile
+:Tile rdf:type owl:Class ;
+      rdfs:subClassOf :SpatialObject ,
+                      [ rdf:type owl:Restriction ;
+                        owl:onProperty :hasPatch ;
+                        owl:qualifiedCardinality "4"^^xsd:nonNegativeInteger ;
+                        owl:onClass :Patch
+                      ] ,
+                      [ rdf:type owl:Restriction ;
+                        owl:onProperty :hasCRS ;
+                        owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+                        owl:onDataRange xsd:string
+                      ] ,
+                      [ rdf:type owl:Restriction ;
+                        owl:onProperty :hasCounty ;
+                        owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+                        owl:onDataRange xsd:string
+                      ] ,
+                      [ rdf:type owl:Restriction ;
+                        owl:onProperty :hasResolutionInFeet ;
+                        owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+                        owl:onDataRange xsd:double
+                      ] .
+
+
+###  http://www.semanticweb.org/denny/ontologies/2026/10/untitled-ontology-3/UnassessedFlaggedPatch
+:UnassessedFlaggedPatch rdf:type owl:Class ;
+                        owl:equivalentClass [ owl:intersectionOf ( :FlaggedPatch
+                                                                   [ rdf:type owl:Class ;
+                                                                     owl:complementOf [ rdf:type owl:Restriction ;
+                                                                                        owl:onProperty [ owl:inverseOf :hasAssessedFeature
+                                                                                                       ] ;
+                                                                                        owl:someValuesFrom :AnomalyAssessment
+                                                                                      ]
+                                                                   ]
+                                                                 ) ;
+                                              rdf:type owl:Class
+                                            ] ;
+                        rdfs:subClassOf :FlaggedPatch .
+
+
+###  http://www.semanticweb.org/denny/ontologies/2026/10/untitled-ontology-3/VerifiedHopewellSite
+:VerifiedHopewellSite rdf:type owl:Class ;
+                      rdfs:subClassOf :SpatialObject ,
+                                      [ rdf:type owl:Restriction ;
+                                        owl:onProperty :hasLat ;
+                                        owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+                                        owl:onDataRange xsd:double
+                                      ] ,
+                                      [ rdf:type owl:Restriction ;
+                                        owl:onProperty :hasLong ;
+                                        owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+                                        owl:onDataRange xsd:double
+                                      ] ,
+                                      [ rdf:type owl:Restriction ;
+                                        owl:onProperty :hasSiteName ;
+                                        owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+                                        owl:onDataRange xsd:string
+                                      ] .
+
+
+#################################################################
+#    General axioms
+#################################################################
+
+[ rdf:type owl:AllDisjointClasses ;
+  owl:members ( :Patch
+                :Tile
+                :VerifiedHopewellSite
+              )
+] .
+
+
+###  Generated by the OWL API (version 4.5.29.2024-05-13T12:11:03Z) https://github.com/owlcs/owlapi
