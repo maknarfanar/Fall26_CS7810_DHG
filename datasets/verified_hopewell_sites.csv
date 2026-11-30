@@ -1,0 +1,5 @@
+site_id,site_name,parent_tile_serial
+S01,Mock Site A,T01
+S02,Mock Site B,T02
+S03,Mock Site C,T02
+S04,Mock Site D,T04
