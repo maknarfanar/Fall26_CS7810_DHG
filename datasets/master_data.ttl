@@ -1,0 +1,314 @@
+@prefix : <http://www.semanticweb.org/denny/ontologies/2026/10/untitled-ontology-3/> .
+@prefix d: <http://www.semanticweb.org/denny/ontologies/2026/10/untitled-ontology-3/data/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+d:T01 a :Tile ;
+    :hasCounty "Ross" ;
+    :hasResolutionInFeet "1.25"^^xsd:double ;
+    :hasCRS "EPSG:6551" ;
+    :hasSerialization "TILE_T01" .
+
+d:T02 a :Tile ;
+    :hasCounty "Ross" ;
+    :hasResolutionInFeet "2.5"^^xsd:double ;
+    :hasCRS "EPSG:6549" ;
+    :hasSerialization "TILE_T02" .
+
+d:T03 a :Tile ;
+    :hasCounty "Licking" ;
+    :hasResolutionInFeet "1.25"^^xsd:double ;
+    :hasCRS "EPSG:6551" ;
+    :hasSerialization "TILE_T03" .
+
+d:T04 a :Tile ;
+    :hasCounty "Pickaway" ;
+    :hasResolutionInFeet "2.5"^^xsd:double ;
+    :hasCRS "EPSG:6549" ;
+    :hasSerialization "TILE_T04" .
+
+d:patch_P01 a :Patch ;
+    :partOf d:T01 ;
+    :hasRow "0"^^xsd:integer ;
+    :hasColumn "0"^^xsd:integer ;
+    :hasSerialization "PATCH_P01" .
+
+d:patch_P02 a :Patch ;
+    :partOf d:T01 ;
+    :hasRow "0"^^xsd:integer ;
+    :hasColumn "1"^^xsd:integer ;
+    :hasSerialization "PATCH_P02" .
+
+d:patch_P03 a :Patch ;
+    :partOf d:T01 ;
+    :hasRow "1"^^xsd:integer ;
+    :hasColumn "0"^^xsd:integer ;
+    :hasSerialization "PATCH_P03" .
+
+d:patch_P04 a :Patch ;
+    :partOf d:T01 ;
+    :hasRow "1"^^xsd:integer ;
+    :hasColumn "1"^^xsd:integer ;
+    :hasSerialization "PATCH_P04" .
+
+d:patch_P05 a :Patch ;
+    :partOf d:T02 ;
+    :hasRow "0"^^xsd:integer ;
+    :hasColumn "0"^^xsd:integer ;
+    :hasSerialization "PATCH_P05" .
+
+d:patch_P06 a :Patch ;
+    :partOf d:T02 ;
+    :hasRow "0"^^xsd:integer ;
+    :hasColumn "1"^^xsd:integer ;
+    :hasSerialization "PATCH_P06" .
+
+d:patch_P07 a :Patch ;
+    :partOf d:T02 ;
+    :hasRow "1"^^xsd:integer ;
+    :hasColumn "0"^^xsd:integer ;
+    :hasSerialization "PATCH_P07" .
+
+d:patch_P08 a :Patch ;
+    :partOf d:T02 ;
+    :hasRow "1"^^xsd:integer ;
+    :hasColumn "1"^^xsd:integer ;
+    :hasSerialization "PATCH_P08" .
+
+d:patch_P09 a :Patch ;
+    :partOf d:T03 ;
+    :hasRow "0"^^xsd:integer ;
+    :hasColumn "0"^^xsd:integer ;
+    :hasSerialization "PATCH_P09" .
+
+d:patch_P10 a :Patch ;
+    :partOf d:T03 ;
+    :hasRow "0"^^xsd:integer ;
+    :hasColumn "1"^^xsd:integer ;
+    :hasSerialization "PATCH_P10" .
+
+d:patch_P11 a :Patch ;
+    :partOf d:T03 ;
+    :hasRow "1"^^xsd:integer ;
+    :hasColumn "0"^^xsd:integer ;
+    :hasSerialization "PATCH_P11" .
+
+d:patch_P12 a :Patch ;
+    :partOf d:T03 ;
+    :hasRow "1"^^xsd:integer ;
+    :hasColumn "1"^^xsd:integer ;
+    :hasSerialization "PATCH_P12" .
+
+d:patch_P13 a :Patch ;
+    :partOf d:T04 ;
+    :hasRow "0"^^xsd:integer ;
+    :hasColumn "0"^^xsd:integer ;
+    :hasSerialization "PATCH_P13" .
+
+d:patch_P14 a :Patch ;
+    :partOf d:T04 ;
+    :hasRow "0"^^xsd:integer ;
+    :hasColumn "1"^^xsd:integer ;
+    :hasSerialization "PATCH_P14" .
+
+d:patch_P15 a :Patch ;
+    :partOf d:T04 ;
+    :hasRow "1"^^xsd:integer ;
+    :hasColumn "0"^^xsd:integer ;
+    :hasSerialization "PATCH_P15" .
+
+d:patch_P16 a :Patch ;
+    :partOf d:T04 ;
+    :hasRow "1"^^xsd:integer ;
+    :hasColumn "1"^^xsd:integer ;
+    :hasSerialization "PATCH_P16" .
+
+d:run_1 a :ModelRun ;
+    :hasSeed "101"^^xsd:integer ;
+    :hasThreshold "0.06"^^xsd:double ;
+    :processed d:T01 ;
+    :processed d:T03 ;
+    :processed d:T04 ;
+    :trainedOn d:T01 ;
+    :trainedOn d:T03 .
+
+d:run_2 a :ModelRun ;
+    :hasSeed "202"^^xsd:integer ;
+    :hasThreshold "0.08"^^xsd:double ;
+    :processed d:T02 ;
+    :processed d:T03 ;
+    :processed d:T04 ;
+    :trainedOn d:T02 ;
+    :trainedOn d:T03 .
+
+d:run_3 a :ModelRun ;
+    :hasSeed "303"^^xsd:integer ;
+    :hasThreshold "0.1"^^xsd:double ;
+    :processed d:T01 ;
+    :processed d:T02 ;
+    :processed d:T03 ;
+    :trainedOn d:T01 ;
+    :trainedOn d:T02 ;
+    :trainedOn d:T03 .
+
+d:anom_run_1_P02 a :Anomaly ;
+    :generatedBy d:run_1 ;
+    :hasFeatureOfInterest d:patch_P02 ;
+    :hasReconError "0.13"^^xsd:double .
+
+d:anom_run_1_P03 a :Anomaly ;
+    :generatedBy d:run_1 ;
+    :hasFeatureOfInterest d:patch_P03 ;
+    :hasReconError "0.07"^^xsd:double .
+
+d:anom_run_1_P09 a :Anomaly ;
+    :generatedBy d:run_1 ;
+    :hasFeatureOfInterest d:patch_P09 ;
+    :hasReconError "0.15"^^xsd:double .
+
+d:anom_run_1_P10 a :Anomaly ;
+    :generatedBy d:run_1 ;
+    :hasFeatureOfInterest d:patch_P10 ;
+    :hasReconError "0.09"^^xsd:double .
+
+d:anom_run_1_P11 a :Anomaly ;
+    :generatedBy d:run_1 ;
+    :hasFeatureOfInterest d:patch_P11 ;
+    :hasReconError "0.11"^^xsd:double .
+
+d:anom_run_2_P06 a :Anomaly ;
+    :generatedBy d:run_2 ;
+    :hasFeatureOfInterest d:patch_P06 ;
+    :hasReconError "0.14"^^xsd:double .
+
+d:anom_run_2_P07 a :Anomaly ;
+    :generatedBy d:run_2 ;
+    :hasFeatureOfInterest d:patch_P07 ;
+    :hasReconError "0.12"^^xsd:double .
+
+d:anom_run_2_P09 a :Anomaly ;
+    :generatedBy d:run_2 ;
+    :hasFeatureOfInterest d:patch_P09 ;
+    :hasReconError "0.16"^^xsd:double .
+
+d:anom_run_2_P10 a :Anomaly ;
+    :generatedBy d:run_2 ;
+    :hasFeatureOfInterest d:patch_P10 ;
+    :hasReconError "0.1"^^xsd:double .
+
+d:anom_run_2_P11 a :Anomaly ;
+    :generatedBy d:run_2 ;
+    :hasFeatureOfInterest d:patch_P11 ;
+    :hasReconError "0.12"^^xsd:double .
+
+d:anom_run_2_P12 a :Anomaly ;
+    :generatedBy d:run_2 ;
+    :hasFeatureOfInterest d:patch_P12 ;
+    :hasReconError "0.09"^^xsd:double .
+
+d:anom_run_3_P06 a :Anomaly ;
+    :generatedBy d:run_3 ;
+    :hasFeatureOfInterest d:patch_P06 ;
+    :hasReconError "0.13"^^xsd:double .
+
+d:anom_run_3_P07 a :Anomaly ;
+    :generatedBy d:run_3 ;
+    :hasFeatureOfInterest d:patch_P07 ;
+    :hasReconError "0.11"^^xsd:double .
+
+d:anom_run_3_P09 a :Anomaly ;
+    :generatedBy d:run_3 ;
+    :hasFeatureOfInterest d:patch_P09 ;
+    :hasReconError "0.17"^^xsd:double .
+
+d:A01 a :AnomalyAssessment ;
+    :hasAssessedFeature d:patch_P02 ;
+    :hasResult d:res_A01 .
+
+d:res_A01 a :Result ;
+    :hasDetermination d:Confirmed ;
+    :hasFeatureType d:Mound .
+
+d:A02 a :AnomalyAssessment ;
+    :hasAssessedFeature d:patch_P03 ;
+    :hasResult d:res_A02 .
+
+d:res_A02 a :Result ;
+    :hasDetermination d:Rejected ;
+    :hasFeatureType d:Road .
+
+d:A03 a :AnomalyAssessment ;
+    :hasAssessedFeature d:patch_P06 ;
+    :hasResult d:res_A03 .
+
+d:res_A03 a :Result ;
+    :hasDetermination d:Confirmed ;
+    :hasFeatureType d:Enclosure .
+
+d:A04 a :AnomalyAssessment ;
+    :hasAssessedFeature d:patch_P07 ;
+    :hasResult d:res_A04 .
+
+d:res_A04 a :Result ;
+    :hasDetermination d:Confirmed ;
+    :hasFeatureType d:Earthwork .
+
+d:A05 a :AnomalyAssessment ;
+    :hasAssessedFeature d:patch_P09 ;
+    :hasResult d:res_A05 .
+
+d:res_A05 a :Result ;
+    :hasDetermination d:Rejected ;
+    :hasFeatureType d:NaturalFeature .
+
+d:A06 a :AnomalyAssessment ;
+    :hasAssessedFeature d:patch_P10 ;
+    :hasResult d:res_A06 .
+
+d:res_A06 a :Result ;
+    :hasDetermination d:Rejected ;
+    :hasFeatureType d:Quarry .
+
+d:A07 a :AnomalyAssessment ;
+    :hasAssessedFeature d:patch_P11 ;
+    :hasResult d:res_A07 .
+
+d:res_A07 a :Result ;
+    :hasDetermination d:Confirmed ;
+    :hasFeatureType d:Mound .
+
+d:Confirmed a :EarthworkDetermination .
+d:Rejected a :Determination .
+d:Earthwork a :FeatureType .
+d:Enclosure a :FeatureType .
+d:Mound a :FeatureType .
+d:NaturalFeature a :NonEarthworkFeatureType .
+d:Quarry a :NonEarthworkFeatureType .
+d:Road a :NonEarthworkFeatureType .
+
+d:S01 a :VerifiedHopewellSite ;
+    :hasSiteName "Mock Site A" ;
+    :hasLat "39.361"^^xsd:double ;
+    :hasLong "-83.029"^^xsd:double ;
+    :spatialRelation d:T01 ;
+    :hasSerialization "SITE_S01" .
+
+d:S02 a :VerifiedHopewellSite ;
+    :hasSiteName "Mock Site B" ;
+    :hasLat "39.362"^^xsd:double ;
+    :hasLong "-82.998"^^xsd:double ;
+    :spatialRelation d:T02 ;
+    :hasSerialization "SITE_S02" .
+
+d:S03 a :VerifiedHopewellSite ;
+    :hasSiteName "Mock Site C" ;
+    :hasLat "39.363"^^xsd:double ;
+    :hasLong "-82.997"^^xsd:double ;
+    :spatialRelation d:T02 ;
+    :hasSerialization "SITE_S03" .
+
+d:S04 a :VerifiedHopewellSite ;
+    :hasSiteName "Mock Site D" ;
+    :hasLat "39.653999999999996"^^xsd:double ;
+    :hasLong "-82.946"^^xsd:double ;
+    :spatialRelation d:T04 ;
+    :hasSerialization "SITE_S04" .
