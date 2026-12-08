@@ -20,11 +20,15 @@
 
 
 ###  http://www.semanticweb.org/denny/ontologies/2026/10/untitled-ontology-3/hasAssessedFeature
-:hasAssessedFeature rdf:type owl:ObjectProperty .
+:hasAssessedFeature rdf:type owl:ObjectProperty ;
+                    rdfs:domain :AnomalyAssessment ;
+                    rdfs:range :Patch .
 
 
 ###  http://www.semanticweb.org/denny/ontologies/2026/10/untitled-ontology-3/hasDetermination
-:hasDetermination rdf:type owl:ObjectProperty .
+:hasDetermination rdf:type owl:ObjectProperty ;
+                  rdfs:domain :Result ;
+                  rdfs:range :Determination .
 
 
 ###  http://www.semanticweb.org/denny/ontologies/2026/10/untitled-ontology-3/hasFeatureOfInterest
@@ -35,7 +39,9 @@
 
 
 ###  http://www.semanticweb.org/denny/ontologies/2026/10/untitled-ontology-3/hasFeatureType
-:hasFeatureType rdf:type owl:ObjectProperty .
+:hasFeatureType rdf:type owl:ObjectProperty ;
+                rdfs:domain :Result ;
+                rdfs:range :FeatureType .
 
 
 ###  http://www.semanticweb.org/denny/ontologies/2026/10/untitled-ontology-3/hasPatch
@@ -46,7 +52,8 @@
 
 
 ###  http://www.semanticweb.org/denny/ontologies/2026/10/untitled-ontology-3/hasResult
-:hasResult rdf:type owl:ObjectProperty .
+:hasResult rdf:type owl:ObjectProperty ;
+           rdfs:domain :AnomalyAssessment .
 
 
 ###  http://www.semanticweb.org/denny/ontologies/2026/10/untitled-ontology-3/partOf
@@ -57,7 +64,9 @@
 
 
 ###  http://www.semanticweb.org/denny/ontologies/2026/10/untitled-ontology-3/processed
-:processed rdf:type owl:ObjectProperty .
+:processed rdf:type owl:ObjectProperty ;
+           rdfs:domain :ModelRun ;
+           rdfs:range :Tile .
 
 
 ###  http://www.semanticweb.org/denny/ontologies/2026/10/untitled-ontology-3/spatialRelation
@@ -77,23 +86,28 @@
 #################################################################
 
 ###  http://www.semanticweb.org/denny/ontologies/2026/10/untitled-ontology-3/hasCRS
-:hasCRS rdf:type owl:DatatypeProperty .
+:hasCRS rdf:type owl:DatatypeProperty ;
+        rdfs:domain :Tile .
 
 
 ###  http://www.semanticweb.org/denny/ontologies/2026/10/untitled-ontology-3/hasColumn
-:hasColumn rdf:type owl:DatatypeProperty .
+:hasColumn rdf:type owl:DatatypeProperty ;
+           rdfs:domain :Patch .
 
 
 ###  http://www.semanticweb.org/denny/ontologies/2026/10/untitled-ontology-3/hasCounty
-:hasCounty rdf:type owl:DatatypeProperty .
+:hasCounty rdf:type owl:DatatypeProperty ;
+           rdfs:domain :Tile .
 
 
 ###  http://www.semanticweb.org/denny/ontologies/2026/10/untitled-ontology-3/hasLat
-:hasLat rdf:type owl:DatatypeProperty .
+:hasLat rdf:type owl:DatatypeProperty ;
+        rdfs:domain :VerifiedHopewellSite .
 
 
 ###  http://www.semanticweb.org/denny/ontologies/2026/10/untitled-ontology-3/hasLong
-:hasLong rdf:type owl:DatatypeProperty .
+:hasLong rdf:type owl:DatatypeProperty ;
+         rdfs:domain :VerifiedHopewellSite .
 
 
 ###  http://www.semanticweb.org/denny/ontologies/2026/10/untitled-ontology-3/hasReconError
@@ -104,28 +118,34 @@
 
 
 ###  http://www.semanticweb.org/denny/ontologies/2026/10/untitled-ontology-3/hasResolutionInFeet
-:hasResolutionInFeet rdf:type owl:DatatypeProperty .
+:hasResolutionInFeet rdf:type owl:DatatypeProperty ;
+                     rdfs:domain :Tile .
 
 
 ###  http://www.semanticweb.org/denny/ontologies/2026/10/untitled-ontology-3/hasRow
-:hasRow rdf:type owl:DatatypeProperty .
+:hasRow rdf:type owl:DatatypeProperty ;
+        rdfs:domain :Patch .
 
 
 ###  http://www.semanticweb.org/denny/ontologies/2026/10/untitled-ontology-3/hasSeed
-:hasSeed rdf:type owl:DatatypeProperty .
+:hasSeed rdf:type owl:DatatypeProperty ;
+         rdfs:domain :ModelRun .
 
 
 ###  http://www.semanticweb.org/denny/ontologies/2026/10/untitled-ontology-3/hasSerialization
-:hasSerialization rdf:type owl:DatatypeProperty .
+:hasSerialization rdf:type owl:DatatypeProperty ;
+                  rdfs:domain :SpatialObject ;
+                  rdfs:range xsd:string .
 
 
 ###  http://www.semanticweb.org/denny/ontologies/2026/10/untitled-ontology-3/hasSiteName
-:hasSiteName rdf:type owl:DatatypeProperty .
+:hasSiteName rdf:type owl:DatatypeProperty ;
+             rdfs:domain :VerifiedHopewellSite .
 
 
 ###  http://www.semanticweb.org/denny/ontologies/2026/10/untitled-ontology-3/hasThreshold
 :hasThreshold rdf:type owl:DatatypeProperty ;
-              rdfs:domain :SpatialObject .
+              rdfs:domain :ModelRun .
 
 
 #################################################################
@@ -249,22 +269,13 @@
 ###  http://www.semanticweb.org/denny/ontologies/2026/10/untitled-ontology-3/Result
 :Result rdf:type owl:Class ;
         rdfs:subClassOf [ rdf:type owl:Class ;
-                          owl:unionOf ( [ owl:intersectionOf ( [ rdf:type owl:Restriction ;
-                                                                 owl:onProperty :hasDetermination ;
-                                                                 owl:someValuesFrom :EarthworkDetermination
-                                                               ]
-                                                               [ rdf:type owl:Restriction ;
-                                                                 owl:onProperty :hasFeatureType ;
-                                                                 owl:allValuesFrom :NonEarthworkFeatureType
-                                                               ]
-                                                             ) ;
-                                          rdf:type owl:Class
+                          owl:unionOf ( [ rdf:type owl:Restriction ;
+                                          owl:onProperty :hasDetermination ;
+                                          owl:someValuesFrom :EarthworkDetermination
                                         ]
-                                        [ rdf:type owl:Class ;
-                                          owl:complementOf [ rdf:type owl:Restriction ;
-                                                             owl:onProperty :hasDetermination ;
-                                                             owl:someValuesFrom :EarthworkDetermination
-                                                           ]
+                                        [ rdf:type owl:Restriction ;
+                                          owl:onProperty :hasFeatureType ;
+                                          owl:allValuesFrom :NonEarthworkFeatureType
                                         ]
                                       )
                         ] ,
